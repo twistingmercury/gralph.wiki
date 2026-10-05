@@ -84,6 +84,10 @@ shared:
     {"state": "completed", "error": ""}
 
     If the task did not succeed, use `"state": "failed"` and a one-line `error`.
+  gates:
+    - cmd: test -s hello.txt
+      timeout: 1m
+    - cmd: test "$(head -n 1 hello.txt)" = "Hello from gralph!"
 tasks:
   - id: 1
     name: "Create hello.txt"
@@ -151,7 +155,7 @@ tasks:
       - The file matches, or the failure says what is off
 ```
 
-Leave `state` empty: gralph reads that as pending. The JSON line in the shared prompt matters: it's how a session tells gralph whether the task worked. The format is in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-task-file).
+Leave `state` empty: gralph reads that as pending. The JSON line in the shared prompt matters: it's how a session tells gralph whether the task worked. `gates` are commands gralph runs itself after every task, from the folder you start it in. A task only counts as done if they all pass, and Claude never sees them. These two check that `hello.txt` exists and starts with the right line, so they pass after each of the three tasks. The `timeout` is optional. The format is in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-task-file).
 
 ## Dry run
 [Back to contents](#contents)
@@ -196,7 +200,7 @@ The sandbox needs bubblewrap and socat on Linux; macOS has what it needs built i
 
 The no-sandbox alternative is `--skip-permissions`. The HOWTO's warning is blunt: with it, you are on your own, and sessions can run any command and change or delete anything your user can. Only use it somewhere you wouldn't mind losing, like a container or a throwaway VM. More in [Running without a sandbox](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#running-without-a-sandbox---skip-permissions).
 
-Since this task file has no `gates:` key, running in a terminal opens a short setup wizard first, which asks about gates. You don't need any for this example. It's covered in the [Setup wizard](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#setup-wizard) section.
+The task file has its `gates:` list, and the command names both the folder and the sandbox, so gralph has nothing left to ask. Leave out a `gates:` list, or the permission flag, and running in a terminal opens a short [setup wizard](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#setup-wizard) first.
 
 Then you get a [full-screen view](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-full-screen-view) of the run: the current task, the progress of all three, and what Claude is doing. When it finishes, the view stays open with a banner saying how it went. Press `q` to close it. Pressing `q` mid-run asks whether to stop the run. When all three tasks complete, `hello.txt` in `~/gralph-practice` has your two lines, and `tasks.yaml` shows each task as completed.
 
