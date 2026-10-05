@@ -31,7 +31,7 @@ You ran with `--commit` and got:
 error: --commit needs the task file ignored by git or outside the repository: <path>
 ```
 
-The path is your task file. Gralph commits everything a task changed, and it won't risk committing its own run files. Either add `tasks.yaml` and `prompt.md` to your `.gitignore`, or keep them outside the repository. A `sandbox.json` kept in the project needs the same treatment.
+The path is your task file. Gralph commits everything a task changed, and it won't risk committing its own run files. Either add `tasks.yaml` to your `.gitignore`, or keep it outside the repository. A `sandbox.json` kept in the project needs the same treatment.
 
 More in the HOWTO: [Committing tasks](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#committing-tasks).
 

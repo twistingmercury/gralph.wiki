@@ -46,14 +46,17 @@ More in the HOWTO: [Sandboxing sessions](https://github.com/twistingmercury/gral
 ## Make gralph check the work
 [Back to contents](#contents)
 
-Claude saying "done" isn't proof. Put a `gates:` list at the top of `tasks.yaml`, above `tasks:`, and gralph runs those commands itself after each task and only counts the task as done if they all pass:
+Claude saying "done" isn't proof. Put a `gates:` list under `shared:` in `tasks.yaml`, and gralph runs those commands itself after each task and only counts the task as done if they all pass:
 
 ```yaml
-gates:
-  - cmd: golangci-lint run ./...
-    timeout: 5m
-  - cmd: go test ./...
-    timeout: 20m
+shared:
+  prompt: |
+    Your shared prompt here.
+  gates:
+    - cmd: golangci-lint run ./...
+      timeout: 5m
+    - cmd: go test ./...
+      timeout: 20m
 tasks:
   - id: 1
     name: Add the widget repository
@@ -64,7 +67,7 @@ tasks:
 
 Gates check, they don't fix. Use a command that fails when something's off, like `test -z "$(gofmt -l .)"`, not one that rewrites files. A gate that runs too long is killed and fails the task, so give slow ones a `timeout`.
 
-Claude never sees your gates. Add a line to the shared `prompt.md` telling it to run the same checks before it finishes, so most problems get fixed inside the session.
+Claude never sees your gates. Add a line to `shared.prompt` telling it to run the same checks before it finishes, so most problems get fixed inside the session.
 
 More in the HOWTO: [Gates](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#gates).
 
@@ -75,17 +78,16 @@ Add `--commit` and gralph commits each task for you, using the task's name as th
 
 Two things have to be true before the run starts:
 
-- The run files must be ignored by git, or live outside the repository. If `tasks.yaml` is tracked or not ignored, gralph refuses with `--commit needs the task file ignored by git or outside the repository`. Two lines in your `.gitignore` do it:
+- The run files must be ignored by git, or live outside the repository. If `tasks.yaml` is tracked or not ignored, gralph refuses with `--commit needs the task file ignored by git or outside the repository`. A line in your `.gitignore` does it:
 
   ```text
   tasks.yaml
-  prompt.md
   ```
 
   A `sandbox.json` kept in the project needs the same treatment.
 - The work tree must be clean. Commit, stash, or remove whatever's in the way first.
 
-Because gralph does the committing, tell Claude not to commit in your shared `prompt.md`. Otherwise it would commit before the gates ran.
+Because gralph does the committing, tell Claude not to commit in `shared.prompt`. Otherwise it would commit before the gates ran.
 
 ```bash
 gralph -d .local/widgets --sandbox-settings sandbox.json --commit

@@ -55,12 +55,12 @@ Checking the download, fixing your `PATH`, and upgrading are in the [HOWTO](http
 gralph --install-skill
 ```
 
-This installs `gralph-docs-writer`, a Claude Code skill that helps you write task files and prompts from a plan. You'll write them by hand on this page, but gralph won't start a run until the skill matches your gralph version, so do this once now. More in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-gralph-docs-writer-skill).
+This installs `gralph-docs-writer`, a Claude Code skill that helps you write a task file, with its shared prompt, from a plan. You'll write one by hand on this page, but gralph won't start a run until the skill matches your gralph version, so do this once now. More in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-gralph-docs-writer-skill).
 
 ## A three-task run folder
 [Back to contents](#contents)
 
-A run needs two files that sit together in one folder: `tasks.yaml` (what to do) and `prompt.md` (what every task shares). Make a practice folder, go into it, and create the run folder:
+A run needs one file: `tasks.yaml` (what to do and the shared prompt). Make a practice folder, go into it, and create the run folder:
 
 ```bash
 mkdir -p ~/gralph-practice/.local/hello
@@ -70,6 +70,20 @@ cd ~/gralph-practice
 Save this as `.local/hello/tasks.yaml`. Each task is a tiny edit to one file, and tasks run in the order they're listed:
 
 ```yaml
+shared:
+  prompt: |
+    Project:
+    - Context documents: none
+    - Build and test: none
+    - Commits: do not commit
+    - Never edit or commit `tasks.yaml`.
+
+    The last non-blank line of your output must be this JSON object, on a
+    single line, with nothing else on that line:
+
+    {"state": "completed", "error": ""}
+
+    If the task did not succeed, use `"state": "failed"` and a one-line `error`.
 tasks:
   - id: 1
     name: "Create hello.txt"
@@ -137,44 +151,7 @@ tasks:
       - The file matches, or the failure says what is off
 ```
 
-Leave `state` empty: gralph reads that as pending. Now save this as `.local/hello/prompt.md`. Gralph hands it to every task's fresh Claude session, followed by that task's own instructions:
-
-```markdown
-# Hello loop
-
-You are running one task. It follows this prompt, starting with a line
-`<id>: <name>`; everything after that line is the task's own instructions. You
-have no memory of earlier tasks, so check any claim about prior work against
-the repository.
-
-## Project
-
-- Context documents: none
-- Build and test: none
-- Commits: do not commit
-
-## Rules
-
-- Do only this task, within its stated scope.
-- Never edit or commit `tasks.yaml`.
-- Preserve unrelated changes in the workspace and Git.
-- Clean up anything you created that the task does not keep.
-- Before reporting completed, run the project's own checks (tests, linters, the build) and fix what fails.
-
-## Finish
-
-End with a short report of what changed, each verification command and its
-result, and anything you committed. The last non-blank line of your output
-must be this JSON object, on a single line, with nothing else on that line:
-
-{"state": "completed", "error": ""}
-
-`state` is `completed` only when the work, its verification, cleanup, and any
-commit the rules above require all succeeded; otherwise it is `failed`, with a
-one-line `error`.
-```
-
-The last line of that prompt matters: it's how a session tells gralph whether the task worked. The format of both files is in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-task-file).
+Leave `state` empty: gralph reads that as pending. The JSON line in the shared prompt matters: it's how a session tells gralph whether the task worked. The format is in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-task-file).
 
 ## Dry run
 [Back to contents](#contents)
@@ -185,7 +162,7 @@ Before spending a run on these files, have gralph check them. From `~/gralph-pra
 gralph -d .local/hello --dry-run
 ```
 
-`-d` points at the run folder and means `tasks.yaml` and `prompt.md` inside it. A dry run never starts Claude or changes anything. You should see a table of the three tasks, all `PENDING`, then a line saying the file is valid. If something's off, you get an error instead, and a non-zero exit. See [Checking a task file first](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#checking-a-task-file-first) for everything it checks.
+`-d` points at the run folder and means `tasks.yaml` inside it. A dry run never starts Claude or changes anything. You should see a table of the three tasks, all `PENDING`, then a line saying the file is valid. If something's off, you get an error instead, and a non-zero exit. See [Checking a task file first](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#checking-a-task-file-first) for everything it checks.
 
 ## A real run
 [Back to contents](#contents)
