@@ -147,13 +147,13 @@ You are running one task. It follows this prompt, starting with a line
 have no memory of earlier tasks, so check any claim about prior work against
 the repository.
 
-### Project
+## Project
 
 - Context documents: none
 - Build and test: none
 - Commits: do not commit
 
-### Rules
+## Rules
 
 - Do only this task, within its stated scope.
 - Never edit or commit `tasks.yaml`.
@@ -161,7 +161,7 @@ the repository.
 - Clean up anything you created that the task does not keep.
 - Before reporting completed, run the project's own checks (tests, linters, the build) and fix what fails.
 
-### Finish
+## Finish
 
 End with a short report of what changed, each verification command and its
 result, and anything you committed. The last non-blank line of your output
@@ -190,7 +190,26 @@ gralph -d .local/hello --dry-run
 ## A real run
 [Back to contents](#contents)
 
-A real run needs a decision about permissions. The safe choice is Claude's sandbox: save a settings file as `sandbox.json` next to where you run gralph. [Writing a settings file](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#writing-a-settings-file) shows how. Then:
+A real run needs a decision about permissions. The safe choice is Claude's sandbox: save a settings file as `sandbox.json` next to where you run gralph.
+
+For this practice run, this minimal file is enough—it needs no toolchain paths and no network. The path must be absolute; replace `/home/you` with your home directory. Save it at `~/gralph-practice/sandbox.json` so the command below finds it:
+
+```json
+{
+  "sandbox": {
+    "filesystem": {
+      "denyRead": ["~/"],
+      "allowRead": ["/home/you/gralph-practice"]
+    },
+    "network": {
+      "allowedDomains": [],
+      "strictAllowlist": true
+    }
+  }
+}
+```
+
+For details, see [Writing a settings file](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#writing-a-settings-file) in the HOWTO. [Recipes](Recipes) has a fuller example for a real project. Then:
 
 ```bash
 gralph -d .local/hello --sandbox-settings sandbox.json
