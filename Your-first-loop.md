@@ -6,7 +6,7 @@ This page takes you from nothing installed to a finished gralph run, using a tin
 
 - [Before you start](#before-you-start)
 - [Install](#install)
-- [Install the skill](#install-the-skill)
+- [Install the skill (optional)](#install-the-skill-optional)
 - [A three-task run folder](#a-three-task-run-folder)
 - [Dry run](#dry-run)
 - [A real run](#a-real-run)
@@ -48,14 +48,14 @@ command -v gralph
 
 Checking the download, fixing your `PATH`, and upgrading are in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#installing-gralph).
 
-## Install the skill
+## Install the skill (optional)
 [Back to contents](#contents)
 
 ```bash
 gralph --install-skill
 ```
 
-This installs `gralph-docs-writer`, a Claude Code skill that helps you write a task file, with its shared prompt, from a plan. You'll write one by hand on this page, but gralph won't start a run until the skill matches your gralph version, so do this once now. More in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-gralph-docs-writer-skill).
+This installs `gralph-docs-writer`, a Claude Code skill that helps you write a task file, with its shared prompt, from a plan. Gralph runs without the skill, so this step is optional. You'll write the task file by hand on this page anyway, so skip it for now if you want. If you edit the skill later, remember that running the command again replaces the folder, so copy any edits somewhere safe first. More in the [HOWTO](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-gralph-docs-writer-skill).
 
 ## A three-task run folder
 [Back to contents](#contents)

@@ -7,7 +7,6 @@ What to do when a run refuses to start or stops partway. Find the symptom, then 
 - [A task failed and the next run won't start](#a-task-failed-and-the-next-run-wont-start)
 - [Commit refuses: the task file isn't ignored](#commit-refuses-the-task-file-isnt-ignored)
 - [Commit refuses: the work tree isn't clean](#commit-refuses-the-work-tree-isnt-clean)
-- [Gralph says the skill is missing or out of date](#gralph-says-the-skill-is-missing-or-out-of-date)
 - [A gate failed or timed out](#a-gate-failed-or-timed-out)
 - [The sandbox won't start](#the-sandbox-wont-start)
 - [Every task seems to forget the last one](#every-task-seems-to-forget-the-last-one)
@@ -54,19 +53,6 @@ The most common cause is a run that just failed. A failed task is never committe
 If the commit itself was what failed, the leftovers are staged too. The HOWTO has the exact commands for both routes, so use those instead of guessing.
 
 More in the HOWTO: [Committing tasks](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#committing-tasks).
-
-## Gralph says the skill is missing or out of date
-[Back to contents](#contents)
-
-A run or a dry run won't start, and exits 1, while the installed `gralph-docs-writer` skill is missing or came from a different version of gralph. The usual cause is an upgrade. Run this once and try again:
-
-```bash
-gralph --install-skill
-```
-
-If `gralph --version` still prints the old version after you upgrade, an older copy earlier on your `PATH` is the one running. `command -v gralph` shows which.
-
-More in the HOWTO: [The gralph-docs-writer skill](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-gralph-docs-writer-skill).
 
 ## A gate failed or timed out
 [Back to contents](#contents)
