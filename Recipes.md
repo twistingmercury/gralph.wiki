@@ -39,7 +39,7 @@ Then point the run at it:
 gralph -d .local/widgets --sandbox-settings sandbox.json
 ```
 
-If a session hits a wall, the error tells you what to allow; add the narrowest path or host that fixes it.
+If a session hits a wall, the HOWTO's settings-file steps match the error you see to what to allow; add the narrowest path or host that fixes it.
 
 More in the HOWTO: [Sandboxing sessions](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#sandboxing-sessions), [Writing a settings file](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#writing-a-settings-file), and [What the sandbox needs](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#what-the-sandbox-needs).
 
