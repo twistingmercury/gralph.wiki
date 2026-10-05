@@ -111,6 +111,6 @@ Once you close the full-screen view, what Claude did is gone. Pass `--log-dir` a
 gralph -d .local/widgets --sandbox-settings sandbox.json --log-dir logs
 ```
 
-Combined with `--commit`, keep that folder out of git, for example by adding `logs/` to `.gitignore`.
+If you also use `--commit` and the log folder is inside your repository, it has to be ignored by git (add `logs/` to `.gitignore`) or kept outside the repository. Otherwise gralph refuses to start with `error: --commit needs the log directory ignored by git or outside the repository: <path>`.
 
 More in the HOWTO: [Logging a run](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#logging-a-run).
