@@ -171,9 +171,9 @@ gralph -d .local/hello --dry-run
 ## A real run
 [Back to contents](#contents)
 
-A real run needs a decision about permissions. The safe choice is Claude's sandbox: save a settings file as `sandbox.json` next to where you run gralph.
+A real run needs a decision about permissions. The safe choice is Claude's sandbox: save a settings file as `sandbox.json` in the run folder, next to `tasks.yaml`.
 
-For this practice run, this minimal file is enough—it needs no toolchain paths and no network. The path must be absolute; replace `/home/you` with your home directory. Save it at `~/gralph-practice/sandbox.json` so the command below finds it:
+For this practice run, this minimal file is enough—it needs no toolchain paths and no network. The path must be absolute; replace `/home/you` with your home directory. Save it at `~/gralph-practice/.local/hello/sandbox.json` so the command below finds it:
 
 ```json
 {
@@ -190,17 +190,17 @@ For this practice run, this minimal file is enough—it needs no toolchain paths
 }
 ```
 
-For details, see [Writing a settings file](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#writing-a-settings-file) in the HOWTO. [Recipes](Recipes) has a fuller example for a real project. Then:
+For details, see [Writing a settings file](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#writing-a-settings-file) in the HOWTO. [Recipes](Recipes) has a fuller example for a real project. Gralph finds `sandbox.json` in the run folder by name, just like `tasks.yaml`, so you don't need to pass `--sandbox-settings` separately. Then:
 
 ```bash
-gralph -d .local/hello --sandbox-settings sandbox.json
+gralph -d .local/hello
 ```
 
-The sandbox needs bubblewrap and socat on Linux; macOS has what it needs built in.
+(The flag `--sandbox-settings <path>` still works for a settings file kept somewhere else.) The sandbox needs bubblewrap and socat on Linux; macOS has what it needs built in.
 
-The no-sandbox alternative is `--skip-permissions`. The HOWTO's warning is blunt: with it, you are on your own, and sessions can run any command and change or delete anything your user can. Only use it somewhere you wouldn't mind losing, like a container or a throwaway VM. More in [Running without a sandbox](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#running-without-a-sandbox---skip-permissions).
+The no-sandbox alternative is `--skip-permissions`. The HOWTO's warning is blunt: with it, you are on your own, and sessions can run any command and change or delete anything your user can. Only use it somewhere you wouldn't mind losing, like a container or a throwaway VM. It also opts out of a `sandbox.json` in the run folder if one exists. More in [Running without a sandbox](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#running-without-a-sandbox---skip-permissions).
 
-The task file has its `gates:` list, and the command names both the folder and the sandbox, so gralph has nothing left to ask. Leave out a `gates:` list, or the permission flag, and running in a terminal opens a short [setup wizard](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#setup-wizard) first.
+The task file has its `gates:` list and the folder holds `sandbox.json`, so gralph has nothing left to ask. Leave out the `gates:` list and running in a terminal opens a short [setup wizard](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#setup-wizard) first, which asks about gates. Leave out `sandbox.json` (and pass no permission flag) and the wizard asks how sessions should run.
 
 Then you get a [full-screen view](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#the-full-screen-view) of the run: the current task, the progress of all three, and what Claude is doing. When it finishes, the view stays open with a banner saying how it went. Press `q` to close it. Pressing `q` mid-run asks whether to stop the run. When all three tasks complete, `hello.txt` in `~/gralph-practice` has your two lines, and `tasks.yaml` shows each task as completed.
 

@@ -25,7 +25,7 @@ Gralph starts Claude itself, as a subprocess, for every task. Run it from a norm
 ## Do I need a sandbox?
 [Back to contents](#contents)
 
-You need to choose one thing: `--sandbox-settings <path>` or `--skip-permissions`. There's no default. In a terminal the full-screen view asks you. In plain mode gralph stops with:
+You need to choose one thing: `--sandbox-settings <path>` or `--skip-permissions`. There's no default. A `sandbox.json` in the run folder you name with `-d` counts as the first one. If none of these is given, the full-screen view asks you in a terminal. In plain mode gralph stops with:
 
 ```text
 error: pass --sandbox-settings <path>, or --skip-permissions to run without a sandbox

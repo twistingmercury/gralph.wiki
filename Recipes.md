@@ -15,7 +15,7 @@ Short answers to things you'll want to do once your first loop works. Each one e
 
 Gralph won't start a run until you pick a sandbox or turn it off, and a sandbox is the safer pick. Sandboxed runs need Linux or macOS (on Linux, install bubblewrap and socat first). On the BSDs the sandbox doesn't work, so only `--skip-permissions` is an option there, and it means sessions run with no fence at all.
 
-Save this as `sandbox.json` next to your task file. It's set up for a Go project, so swap in your own paths. `go env GOROOT GOPATH GOCACHE` prints the three Go ones.
+Save this as `sandbox.json` in the run folder, next to your task file, and `-d` finds it by name, like `tasks.yaml`. It's set up for a Go project, so swap in your own paths. `go env GOROOT GOPATH GOCACHE` prints the three Go ones.
 
 ```json
 {
@@ -33,11 +33,13 @@ Save this as `sandbox.json` next to your task file. It's set up for a Go project
 }
 ```
 
-Then point the run at it:
+Then start the run:
 
 ```bash
-gralph -d .local/widgets --sandbox-settings sandbox.json
+gralph -d .local/widgets
 ```
+
+`--sandbox-settings <path>` still works for a settings file kept somewhere else.
 
 If a session hits a wall, the HOWTO's settings-file steps match the error you see to what to allow; add the narrowest path or host that fixes it.
 
@@ -90,7 +92,7 @@ Two things have to be true before the run starts:
 Because gralph does the committing, tell Claude not to commit in `shared.prompt`. Otherwise it would commit before the gates ran.
 
 ```bash
-gralph -d .local/widgets --sandbox-settings sandbox.json --commit
+gralph -d .local/widgets --commit
 ```
 
 More in the HOWTO: [Committing tasks](https://github.com/twistingmercury/gralph/blob/develop/docs/howto.md#committing-tasks).
@@ -110,7 +112,7 @@ More in the HOWTO: [Committing tasks](https://github.com/twistingmercury/gralph/
 Once you close the full-screen view, what Claude did is gone. Pass `--log-dir` and gralph writes each run to its own timestamped folder, with a `run.jsonl` ledger and a `task-<id>.log` per task. It only works in the full-screen view, not with `--no-tui`.
 
 ```bash
-gralph -d .local/widgets --sandbox-settings sandbox.json --log-dir logs
+gralph -d .local/widgets --log-dir logs
 ```
 
 If you also use `--commit` and the log folder is inside your repository, it has to be ignored by git (add `logs/` to `.gitignore`) or kept outside the repository. Otherwise gralph refuses to start with `error: --commit needs the log directory ignored by git or outside the repository: <path>`.
