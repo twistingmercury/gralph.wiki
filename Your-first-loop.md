@@ -25,7 +25,7 @@ You need the `claude` CLI (Claude Code) on your `PATH`, because gralph calls it 
 Set `VERSION` to the release you want, `OS` to `linux` or `darwin`, and `ARCH` to `amd64` or `arm64`. This puts `gralph` in `~/.local/bin`:
 
 ```bash
-VERSION=v0.11.0
+VERSION=v0.12.0
 OS=linux
 ARCH=amd64
 
